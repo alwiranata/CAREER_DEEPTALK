@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Deeptalk — Partner Management</title>
+<style>
+:root{
+ --ink:#38291f;--brown:#6f5039;--brown2:#987554;--gold:#c7a77b;
+ --cream:#f5efe5;--ivory:#fbf9f5;--white:#fff;--muted:#8d8176;
+ --line:#e9dfd3;--soft:#f1e8dc;--green:#64816d;--green-bg:#e7efe8;
+ --shadow:0 8px 28px rgba(72,48,29,.07);--radius:17px;
+}
+*{box-sizing:border-box}body{margin:0;background:#f6f3ee;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#fffdf9;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 28px;border-bottom:1px solid var(--line)}
+.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#987554,#503725);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.brand-name{font-weight:800;letter-spacing:.3px;font-size:14px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin-top:3px}
+.nav-label{font-size:10px;color:#a99b8e;letter-spacing:1.5px;font-weight:800;padding:25px 12px 10px}
+.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#75685d;text-align:left;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;transition:.2s}
+.nav button:hover{background:var(--cream);color:var(--brown)}.nav button.active{background:#eee3d5;color:#513923;box-shadow:inset 3px 0 #8d6746}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto;background:#f7f1e8;border:1px solid #eee2d4;border-radius:14px;padding:14px}
+.side-bottom strong{font-size:12px}.side-bottom p{font-size:11px;color:var(--muted);line-height:1.5;margin:7px 0 0}
+.main{margin-left:250px;width:calc(100% - 250px);padding:25px 32px 40px;max-width:1600px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px;gap:15px}
+.page-kicker{font-size:10px;color:var(--brown2);font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+h1{font-size:25px;letter-spacing:-.7px;margin:5px 0 0}.top-right{display:flex;align-items:center;gap:10px}
+.search-top{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 13px;display:flex;gap:8px;align-items:center;color:#9b8d80}
+.search-top input{border:0;outline:0;width:160px;font-size:12px;background:transparent;color:var(--ink)}
+.avatar{height:37px;width:37px;border-radius:50%;display:grid;place-items:center;background:#e8d8c4;color:#5c412d;font-weight:800;font-size:12px}
+.page{display:none}.page.active{display:block}
+.welcome{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.welcome p{color:var(--muted);font-size:12px;margin:7px 0 0}
+.date-chip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:11px;color:#78695d}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:17px}
+.card{background:#fff;border:1px solid #eee7de;border-radius:var(--radius);box-shadow:var(--shadow)}
+.kpi{padding:17px 18px;position:relative;overflow:hidden}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:#82766b;font-size:11px;font-weight:650}
+.kpi-icon{width:31px;height:31px;border-radius:10px;background:#f3ece2;display:grid;place-items:center;color:#765638;font-size:15px}
+.kpi-value{font-size:27px;font-weight:800;letter-spacing:-1px;margin:12px 0 3px}.kpi-note{font-size:10px;color:#9b8e82}
+.grid-main{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}
+.card-head{padding:17px 19px 0;display:flex;justify-content:space-between;align-items:center}
+.card-head h3{font-size:13px;margin:0}.card-head span{font-size:10px;color:var(--muted)}
+.card-body{padding:15px 19px 19px}
+.bar-row{display:grid;grid-template-columns:100px 1fr 28px;gap:10px;align-items:center;margin:14px 0;font-size:11px;color:#76695e}
+.bar-track{height:9px;background:#f2eee8;border-radius:20px;overflow:hidden}.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#9a7757,#c7a77b)}
+.donut-wrap{display:flex;align-items:center;justify-content:center;gap:25px;padding:18px 0 8px}
+.donut{width:142px;height:142px;border-radius:50%;background:conic-gradient(#896747 0 10%,#e6d8c6 10% 100%);display:grid;place-items:center;position:relative}
+.donut:before{content:"";position:absolute;width:102px;height:102px;background:#fff;border-radius:50%}
+.donut-center{z-index:1;text-align:center}.donut-center b{font-size:26px;display:block}.donut-center small{font-size:9px;color:var(--muted)}
+.legend{display:grid;gap:13px;font-size:11px;color:#78695d}.legend-line{display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.activity{display:grid;gap:15px}.activity-item{display:flex;gap:11px;align-items:flex-start}.activity-icon{height:30px;width:30px;flex:none;border-radius:10px;background:#f3ece2;display:grid;place-items:center;color:#765638}
+.activity-item b{font-size:11px;display:block}.activity-item small{font-size:10px;color:var(--muted);display:block;margin-top:3px}
+.target-list{display:grid;gap:9px}.target{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;background:#fbf9f5;border:1px solid #f0e9df;border-radius:12px;gap:10px}
+.target b{font-size:11px}.target small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.tag{border-radius:20px;padding:5px 8px;font-size:9px;font-weight:800;white-space:nowrap}.tag.primary{background:#e7efe8;color:#4f7058}.tag.backup{background:#f1e8dc;color:#866341}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 17px}.section-title p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.btn{border:0;border-radius:10px;background:#674a34;color:#fff;padding:10px 14px;font-size:11px;font-weight:700}.btn:hover{background:#503823}.btn.light{background:#f0e7dc;color:#5c422e}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.filters input,.filters select{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;font-size:11px;color:#65574b;outline:none}
+.filters input{min-width:220px;flex:1}
+.table-card{overflow:hidden}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:900px}thead{background:#f8f4ee}th{text-align:left;font-size:10px;color:#827365;letter-spacing:.4px;padding:13px 14px;font-weight:800;border-bottom:1px solid var(--line)}td{padding:13px 14px;font-size:11px;border-bottom:1px solid #f1ece5;vertical-align:top;color:#5e5147}tbody tr:hover{background:#fcfaf7}td.name{font-weight:750;color:#403126;min-width:190px}td.note{max-width:280px;line-height:1.5;color:#85796f}td a{color:#876342;text-decoration:none}td a:hover{text-decoration:underline}.empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}.detail-card{padding:19px}.detail-card h3{font-size:13px;margin:0 0 15px}.detail-card p{font-size:11px;color:#74675c;line-height:1.7}.field{padding:10px 0;border-bottom:1px solid #f0ebe4}.field label{font-size:9px;color:#a09285;display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.7px}.field div{font-size:11px;color:#57483b;line-height:1.5}
+.draft-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.draft-card{padding:19px}.draft-card h3{font-size:13px;margin:0 0 8px}.draft-card p{font-size:11px;color:var(--muted);line-height:1.6}.draft-card textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fcfaf7;color:#5e5147;font-size:11px;line-height:1.6;resize:vertical;outline:none}
+.toast{position:fixed;bottom:20px;right:22px;background:#3e2d22;color:#fff;padding:12px 16px;border-radius:11px;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+.modal-backdrop{position:fixed;inset:0;background:#21170f66;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal-backdrop.show{display:flex}.modal{background:#fffdf9;border-radius:18px;max-width:650px;width:100%;max-height:85vh;overflow:auto;box-shadow:0 25px 80px #20150d44}.modal-head{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.modal-head h2{font-size:17px;margin:0}.close{border:0;background:#f3ece2;border-radius:9px;width:30px;height:30px}.modal-content{padding:20px}
+.mobile-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px}
+@media(max-width:1050px){.sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px);padding:22px}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s;width:250px;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:18px 14px}.mobile-menu{display:block}.topbar{margin-bottom:20px}.search-top{display:none}.grid-main,.bottom-grid,.detail-layout,.draft-grid{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column;gap:10px}.kpis{gap:9px}.kpi{padding:13px}.kpi-value{font-size:23px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">CD</div><div><div class="brand-name">CAREER DEEPTALK</div><div class="brand-sub">PARTNER MANAGEMENT</div></div></div>
+ <div class="nav-label">MENU UTAMA</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+  <button data-page="partners"><span class="nav-icon">▤</span>Calon Partner <span id="navCount" style="margin-left:auto;font-size:10px;color:#9b8065">30</span></button>
+  <button data-page="outreach"><span class="nav-icon">✉</span>Draft Outreach</button>
+  <button data-page="details"><span class="nav-icon">♧</span>Detail Riset</button>
+ </nav>
+ <div class="nav-label">PREFERENSI</div>
+ <nav class="nav"><button data-page="about"><span class="nav-icon">⚙</span>Informasi Data</button></nav>
+ <div class="side-bottom"><strong>Partner Pipeline Riau</strong><p>Fokus awal pada UNRI, UMRI, dan Universitas Abdurrab. Mitra lainnya disiapkan sebagai cadangan.</p></div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:11px"><button class="mobile-menu" id="mobileMenu">☰</button><div><div class="page-kicker">CAREER DEEPTALK / RIAU</div><h1 id="pageTitle">Dashboard</h1></div></div>
+  <div class="top-right"><div class="search-top">⌕ <input id="globalSearch" placeholder="Cari partner..."></div><div class="avatar">CD</div></div>
+ </header>
+
+ <section class="page active" id="page-dashboard">
+  <div class="welcome"><div><h2 style="font-size:17px;margin:0">Selamat datang 👋</h2><p>Ringkasan database calon mitra Career Deeptalk di Provinsi Riau.</p></div><div class="date-chip" id="today"></div></div>
+  <div class="kpis">
+   <div class="card kpi"><div class="kpi-top">Total Calon Mitra <span class="kpi-icon">▤</span></div><div class="kpi-value" id="kTotal">30</div><div class="kpi-note">Universitas dan perusahaan</div></div>
+   <div class="card kpi"><div class="kpi-top">Prioritas Utama <span class="kpi-icon">✦</span></div><div class="kpi-value" id="kPrimary">3</div><div class="kpi-note">Target outreach pertama</div></div>
+   <div class="card kpi"><div class="kpi-top">Mitra Cadangan <span class="kpi-icon">♧</span></div><div class="kpi-value" id="kBackup">27</div><div class="kpi-note">Pipeline berikutnya</div></div>
+   <div class="card kpi"><div class="kpi-top">Akademik / Perusahaan <span class="kpi-icon">⌂</span></div><div class="kpi-value" id="kMix">15 / 15</div><div class="kpi-note">Komposisi segmen database</div></div>
+  </div>
+  <div class="grid-main">
+   <div class="card"><div class="card-head"><h3>Komposisi Calon Partner</h3><span>Berdasarkan segmen</span></div><div class="card-body" id="segmentBars"></div></div>
+   <div class="card"><div class="card-head"><h3>Prioritas Partner</h3><span>Fokus pipeline</span></div><div class="card-body"><div class="donut-wrap"><div class="donut" id="priorityDonut"><div class="donut-center"><b id="donutPct">10%</b><small>Prioritas utama</small></div></div><div class="legend"><div class="legend-line"><i class="dot" style="background:#896747"></i><span>Utama <b id="legendMain">3</b></span></div><div class="legend-line"><i class="dot" style="background:#e6d8c6"></i><span>Cadangan <b id="legendBack">27</b></span></div></div></div></div></div>
+  </div>
+  <div class="bottom-grid">
+   <div class="card"><div class="card-head"><h3>Target Prioritas Utama</h3><span>3 universitas</span></div><div class="card-body"><div class="target-list" id="targetList"></div></div></div>
+   <div class="card"><div class="card-head"><h3>Rencana Aktivitas</h3><span>Alur tindak lanjut</span></div><div class="card-body"><div class="activity">
+    <div class="activity-item"><div class="activity-icon">01</div><div><b>Validasi PIC kampus</b><small>Pastikan kontak CDC, kemahasiswaan, alumni, atau Humas.</small></div></div>
+    <div class="activity-item"><div class="activity-icon">02</div><div><b>Kirim proposal kerja sama</b><small>Sesuaikan topik Career Deeptalk dengan kebutuhan kampus.</small></div></div>
+    <div class="activity-item"><div class="activity-icon">03</div><div><b>Follow-up dan jadwalkan diskusi</b><small>Catat respons dan tindak lanjut setiap calon mitra.</small></div></div>
+   </div></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-partners">
+  <div class="section-title"><div><h2 style="font-size:17px;margin:0">Database Calon Partner</h2><p>Seluruh 30 universitas dan perusahaan di Provinsi Riau.</p></div><button class="btn light" id="resetFilters">Reset Filter</button></div>
+  <div class="filters"><input id="tableSearch" placeholder="Cari nama organisasi, wilayah, ide kerja sama..."><select id="segmentFilter"><option value="">Semua segmen</option><option>Akademik</option><option>Perusahaan</option></select><select id="priorityFilter"><option value="">Semua prioritas</option><option>Utama</option><option>Cadangan</option></select><select id="regionFilter"><option value="">Semua wilayah</option></select></div>
+  <div class="card table-card"><div class="table-scroll"><table><thead><tr><th>No</th><th>Nama Organisasi/Unit</th><th>Segmen</th><th>Wilayah</th><th>Ide Kerja Sama</th><th>Kontak Awal</th><th>Prioritas</th><th>Detail</th></tr></thead><tbody id="partnerRows"></tbody></table></div><div id="tableCount" style="padding:12px 15px;font-size:10px;color:#978a7e"></div></div>
+ </section>
+
+ <section class="page" id="page-outreach">
+  <div class="section-title"><div><h2 style="font-size:17px;margin:0">Draft Outreach</h2><p>Template awal komunikasi calon mitra. Sesuaikan nama PIC sebelum dikirim.</p></div></div>
+  <div class="draft-grid">
+   <div class="card draft-card"><h3>✉ Pendekatan Universitas</h3><p>Template untuk UNRI, UMRI, Universitas Abdurrab, dan kampus cadangan.</p><textarea id="draftCampus">Yth. Bapak/Ibu Tim Career Center / Kemahasiswaan,
+
+Perkenalkan, kami dari tim Career Deeptalk. Kami ingin menjajaki peluang kolaborasi dalam kegiatan pengembangan kesiapan karier mahasiswa, seperti seminar persiapan kerja, CV & LinkedIn clinic, personal branding, serta simulasi wawancara.
+
+Kami berharap dapat berdiskusi mengenai kemungkinan kerja sama dan kebutuhan pengembangan karier di lingkungan [Nama Universitas].
+
+Apakah kami dapat diarahkan kepada PIC yang menangani program karier, kemahasiswaan, atau alumni?
+
+Terima kasih atas waktu dan perhatiannya.
+
+Hormat kami,
+Tim Career Deeptalk</textarea><button class="btn" style="margin-top:11px" onclick="copyDraft('draftCampus')">Salin Template</button></div>
+   <div class="card draft-card"><h3>✉ Pendekatan Perusahaan</h3><p>Template untuk HR, People & Culture, Corporate Secretary, atau CSR.</p><textarea id="draftCompany">Yth. Bapak/Ibu Tim Human Resources / Corporate Relations,
+
+Perkenalkan, kami dari tim Career Deeptalk. Kami sedang mengembangkan program kolaborasi yang mempertemukan mahasiswa dengan wawasan dan kebutuhan dunia industri.
+
+Kami ingin menjajaki peluang menghadirkan praktisi dari [Nama Perusahaan] dalam sesi industry sharing, career talk, atau pembekalan kesiapan kerja bagi mahasiswa.
+
+Apabila berkenan, kami berharap dapat diarahkan kepada PIC yang menangani program kemitraan, HR, atau CSR.
+
+Terima kasih atas perhatian Bapak/Ibu.
+
+Hormat kami,
+Tim Career Deeptalk</textarea><button class="btn" style="margin-top:11px" onclick="copyDraft('draftCompany')">Salin Template</button></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-details">
+  <div class="section-title"><div><h2 style="font-size:17px;margin:0">Detail Riset & Kontak Partner</h2><p>Pilih organisasi untuk melihat ide kolaborasi dan catatan verifikasi.</p></div></div>
+  <div class="filters"><select id="detailSelect" style="min-width:280px"><option value="">Pilih calon partner...</option></select></div>
+  <div id="detailContent" class="detail-layout"><div class="card detail-card"><h3>Belum ada partner dipilih</h3><p>Pilih organisasi dari daftar untuk menampilkan detail riset.</p></div></div>
+ </section>
+
+ <section class="page" id="page-about">
+  <div class="section-title"><div><h2 style="font-size:17px;margin:0">Informasi Data</h2><p>Catatan penggunaan dan kualitas database.</p></div></div>
+  <div class="detail-layout">
+   <div class="card detail-card"><h3>Aturan Prioritas</h3><div class="field"><label>Prioritas Utama</label><div>Universitas Riau (UNRI), Universitas Muhammadiyah Riau (UMRI), dan Universitas Abdurrab.</div></div><div class="field"><label>Cadangan</label><div>27 institusi/perusahaan lainnya dalam pipeline pengembangan mitra.</div></div></div>
+   <div class="card detail-card"><h3>Catatan Verifikasi</h3><p>Kontak yang berupa kanal umum, kontak PMB, atau tautan direktori bukan berarti PIC kerja sama sudah terkonfirmasi. Verifikasi unit dan PIC sebelum mengirim proposal.</p><p>Database ini merupakan daftar awal untuk riset dan outreach, bukan konfirmasi bahwa seluruh organisasi telah menyetujui kerja sama.</p></div>
+  </div>
+ </section>
+</main>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Detail Partner</h2><button class="close" onclick="closeModal()">✕</button></div><div class="modal-content" id="modalContent"></div></div></div>
+<div class="toast" id="toast">Berhasil disalin</div>
+<script>
+const PARTNERS = [{"No": 1, "Nama Organisasi/Unit": "Universitas Riau (UNRI)", "Segmen": "Akademik", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Career talk, seminar kesiapan kerja, CV/LinkedIn clinic, mock interview, dan kolaborasi dengan CDC.", "Kontak Awal": "https://unri.ac.id/ | helpdesk@unri.ac.id | (0761) 63277", "Prioritas": "Utama", "Note": "PTN besar dengan banyak fakultas dan basis mahasiswa luas. Arahkan proposal ke CDC/UPA PKK atau Humas; kontak umum perlu diteruskan ke unit terkait."}, {"No": 2, "Nama Organisasi/Unit": "UIN Sultan Syarif Kasim Riau", "Segmen": "Akademik", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Career readiness seminar, personal branding, CV clinic, dan pelatihan interview untuk mahasiswa tingkat akhir.", "Kontak Awal": "https://www.uin-suska.ac.id/ | rektor@uin-suska.ac.id | (0761) 562051", "Prioritas": "Cadangan", "Note": "PTKIN besar di Riau. Minta diarahkan ke Career Center/kemahasiswaan atau fakultas."}, {"No": 3, "Nama Organisasi/Unit": "Universitas Islam Riau (UIR)", "Segmen": "Akademik", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Workshop CV/LinkedIn, interview preparation, personal branding, dan career coaching.", "Kontak Awal": "https://uir.ac.id/kontak/ | info@uir.ac.id | WA 0811-7771-962", "Prioritas": "Cadangan", "Note": "Kampus swasta besar dan memiliki Biro Humas & Promosi. Bisa mulai dari Humas lalu minta PIC kemahasiswaan/alumni."}, {"No": 4, "Nama Organisasi/Unit": "Universitas Lancang Kuning (UNILAK)", "Segmen": "Akademik", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Career talk lintas fakultas, CV clinic, mock interview, dan pengembangan soft skills.", "Kontak Awal": "https://unilak.ac.id/ | (0761) 571578", "Prioritas": "Cadangan", "Note": "Kampus swasta mapan di Riau. Hubungi Humas atau unit kemahasiswaan/alumni untuk PIC."}, {"No": 5, "Nama Organisasi/Unit": "Universitas Muhammadiyah Riau (UMRI)", "Segmen": "Akademik", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Seminar persiapan karier, workshop personal branding, CV/LinkedIn, dan interview.", "Kontak Awal": "https://www.umri.ac.id/ | Humas 0822-8801-6688", "Prioritas": "Utama", "Note": "Memiliki UPT Kewirausahaan dan Pengembangan Karir serta biro kemahasiswaan; cocok untuk pendekatan program karier."}, {"No": 6, "Nama Organisasi/Unit": "Universitas Abdurrab", "Segmen": "Akademik", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Career coaching, seminar transisi kampus-ke-kerja, CV clinic, dan mock interview.", "Kontak Awal": "https://univrab.ac.id/", "Prioritas": "Utama", "Note": "Target relevan untuk mahasiswa tingkat akhir dan alumni. Kontak resmi/nomor PIC perlu diverifikasi di website."}, {"No": 7, "Nama Organisasi/Unit": "Politeknik Caltex Riau (PCR)", "Segmen": "Akademik", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Industry career talk, interview simulation, personal branding, dan sesi employer readiness.", "Kontak Awal": "https://pcr.ac.id/", "Prioritas": "Cadangan", "Note": "Kampus vokasi dengan orientasi praktik dan industri; potensial untuk program yang melibatkan praktisi."}, {"No": 8, "Nama Organisasi/Unit": "Universitas Hang Tuah Pekanbaru", "Segmen": "Akademik", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Workshop kesiapan kerja, CV/LinkedIn clinic, dan seminar pengembangan karier.", "Kontak Awal": "https://htp.ac.id/contact | universitas@htp.ac.id | (0761) 571524 | WA 0823-8408-7800", "Prioritas": "Cadangan", "Note": "Kanal kontak resmi tersedia. Minta diarahkan ke kemahasiswaan, alumni, atau unit pengembangan karier."}, {"No": 9, "Nama Organisasi/Unit": "Universitas Awal Bros", "Segmen": "Akademik", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Career talk dan pelatihan interview/CV untuk mahasiswa bidang kesehatan dan program terkait.", "Kontak Awal": "https://univawalbros.ac.id/ | (0822) 7626-8786 | (0857) 6008-5061", "Prioritas": "Cadangan", "Note": "Relevan untuk topik karier sektor kesehatan. Konfirmasi unit yang menangani alumni/kemahasiswaan."}, {"No": 10, "Nama Organisasi/Unit": "Universitas Sains dan Teknologi Indonesia (USTI)", "Segmen": "Akademik", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Workshop karier digital, CV/LinkedIn, portfolio review, dan simulasi interview untuk mahasiswa TI.", "Kontak Awal": "https://usti.ac.id/ | 0851-5533-0852", "Prioritas": "Cadangan", "Note": "Relevan dengan program teknologi dan pengembangan karier digital. Nomor yang tercantum adalah kontak PMB; minta diteruskan ke PIC."}, {"No": 11, "Nama Organisasi/Unit": "Institut Teknologi dan Bisnis Riau (ITB Riau)", "Segmen": "Akademik", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Career readiness untuk mahasiswa bisnis dan teknologi, personal branding, serta persiapan interview.", "Kontak Awal": "https://itbriau.ac.id/ | info@itbriau.ac.id | 0821-6974-2244", "Prioritas": "Cadangan", "Note": "Kontak resmi tersedia. Konfirmasi PIC kemahasiswaan atau kerja sama eksternal."}, {"No": 12, "Nama Organisasi/Unit": "Universitas Islam Indragiri (UNISI)", "Segmen": "Akademik", "Wilayah": "Tembilahan, Indragiri Hilir", "Ide Kerja Sama": "Career talk, webinar kesiapan kerja, CV clinic, dan sesi alumni berbagi karier.", "Kontak Awal": "https://unisi.ac.id/ | 0823-8782-3742", "Prioritas": "Cadangan", "Note": "Memiliki fakultas dan mahasiswa di luar Pekanbaru; format webinar dapat memudahkan jangkauan."}, {"No": 13, "Nama Organisasi/Unit": "Universitas Pasir Pengaraian", "Segmen": "Akademik", "Wilayah": "Pasir Pengaraian, Rokan Hulu", "Ide Kerja Sama": "Seminar persiapan kerja, workshop CV/LinkedIn, dan mock interview untuk mahasiswa tingkat akhir.", "Kontak Awal": "https://lldikti17.kemdikbud.go.id/wp-content/uploads/2025/08/Undangan-AKD-2025.pdf", "Prioritas": "Cadangan", "Note": "Nama tercantum dalam daftar perguruan tinggi LLDIKTI Wilayah XVII. Cari kanal kontak institusi terbaru sebelum outreach."}, {"No": 14, "Nama Organisasi/Unit": "Universitas Pahlawan Tuanku Tambusai", "Segmen": "Akademik", "Wilayah": "Bangkinang, Kampar", "Ide Kerja Sama": "Career talk, personal branding, dan workshop kesiapan kerja untuk mahasiswa dan alumni.", "Kontak Awal": "https://lldikti17.kemdikbud.go.id/wp-content/uploads/2025/08/Undangan-AKD-2025.pdf", "Prioritas": "Cadangan", "Note": "Nama tercantum dalam daftar perguruan tinggi LLDIKTI Wilayah XVII. Verifikasi kontak dan PIC melalui kanal resmi kampus."}, {"No": 15, "Nama Organisasi/Unit": "Universitas Dumai", "Segmen": "Akademik", "Wilayah": "Dumai", "Ide Kerja Sama": "Webinar karier, CV clinic, interview preparation, dan pengembangan soft skills.", "Kontak Awal": "https://lldikti17.kemdikbud.go.id/wp-content/uploads/2025/08/Undangan-AKD-2025.pdf", "Prioritas": "Cadangan", "Note": "Nama tercantum dalam daftar perguruan tinggi LLDIKTI Wilayah XVII. Kontak langsung perlu ditelusuri sebelum pengiriman proposal."}, {"No": 16, "Nama Organisasi/Unit": "PT Pertamina Hulu Rokan (PHR)", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru / Riau", "Ide Kerja Sama": "Industry sharing tentang energi, digitalisasi, engineering, HSE, dan jalur karier; career talk untuk mahasiswa.", "Kontak Awal": "https://www.phr.pertamina.com/", "Prioritas": "Cadangan", "Note": "Perusahaan strategis di sektor energi dan beroperasi di Riau. Arahkan proposal ke Corporate Secretary/External Relations atau fungsi people & culture; kanal kemitraan perlu diverifikasi."}, {"No": 17, "Nama Organisasi/Unit": "PT Perkebunan Nusantara IV – Regional III", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Career talk tentang agribisnis, teknologi perkebunan, leadership, dan kesiapan kerja; peluang kunjungan industri.", "Kontak Awal": "https://app.reg3.ptpn4.co.id/rekrutmen-eksternal/ | PSDM 0811-7070-5511 | ptpnusantara4@ptpn4.co.id", "Prioritas": "Cadangan", "Note": "Sumber resmi rekrutmen mencantumkan kontak PSDM Regional III di Pekanbaru. Sangat relevan untuk pendekatan HR."}, {"No": 18, "Nama Organisasi/Unit": "Bank Riau Kepri Syariah (BRK Syariah)", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Seminar career in banking, literasi keuangan, digital banking, customer service, dan persiapan seleksi kerja.", "Kontak Awal": "https://bumd.riau.go.id/bumd/1 | corsec@bankriaukepri.co.id", "Prioritas": "Cadangan", "Note": "BUMD perbankan dengan kantor pusat di Pekanbaru. Kontak sekretaris perusahaan tercantum di sumber Pemprov; minta diarahkan ke HR/CSR."}, {"No": 19, "Nama Organisasi/Unit": "PT Riau Petroleum", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Industry sharing sektor migas, pengelolaan proyek, administrasi bisnis, dan peluang karier energi.", "Kontak Awal": "https://www.riaupetroleum.id/ | rpholding@riaupetroleum.id", "Prioritas": "Cadangan", "Note": "Website resmi mencantumkan email dan alamat kantor di Pekanbaru. Konfirmasi unit yang menangani kemitraan/SDM."}, {"No": 20, "Nama Organisasi/Unit": "PT Surya Dumai Industri Tbk", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Career talk industri, supply chain, operasional, keuangan, dan pengembangan profesional.", "Kontak Awal": "https://www.sdg.co.id/ | secretary.sdg@sdg.co.id | (0761) 32888", "Prioritas": "Cadangan", "Note": "Website perusahaan mencantumkan alamat dan email sekretariat di Pekanbaru. Minta diarahkan ke HR/CSR."}, {"No": 21, "Nama Organisasi/Unit": "PT ISS Indonesia – Cabang Pekanbaru", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Career talk tentang facility management, service excellence, operasional, dan kesiapan memasuki dunia kerja.", "Kontak Awal": "https://ppid.riau.go.id/berita/20831/resmi%21-24-perusahaan-di-riau-kini-sediakan-loker-lewat-website-disnakertrans", "Prioritas": "Cadangan", "Note": "Tercantum dalam daftar perusahaan yang menyediakan informasi lowongan melalui Disnakertrans Riau. Gunakan kanal korporat resmi untuk mencari PIC HR cabang."}, {"No": 22, "Nama Organisasi/Unit": "PT Indofood (unit/cabang Riau)", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru / Riau", "Ide Kerja Sama": "Industry sharing FMCG, supply chain, pemasaran, quality assurance, dan jalur karier perusahaan.", "Kontak Awal": "https://ppid.riau.go.id/berita/20831/resmi%21-24-perusahaan-di-riau-kini-sediakan-loker-lewat-website-disnakertrans", "Prioritas": "Cadangan", "Note": "Disebut dalam daftar perusahaan penyedia informasi lowongan Disnakertrans Riau. Pastikan entitas/unit dan kontak HR lokal yang tepat."}, {"No": 23, "Nama Organisasi/Unit": "PT Indomarco Prismatama (Indomaret)", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru / Riau", "Ide Kerja Sama": "Career talk retail operations, supply chain, store management, customer service, dan management trainee.", "Kontak Awal": "https://ppid.riau.go.id/berita/20831/resmi%21-24-perusahaan-di-riau-kini-sediakan-loker-lewat-website-disnakertrans", "Prioritas": "Cadangan", "Note": "Tercantum dalam daftar perusahaan Disnakertrans Riau. Hubungi kanal rekrutmen/HR resmi dan minta PIC area Riau."}, {"No": 24, "Nama Organisasi/Unit": "PT Agung Automall / Agung Toyota", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Career talk industri otomotif, sales, after-sales service, customer relations, dan digital marketing.", "Kontak Awal": "https://ppid.riau.go.id/berita/20831/resmi%21-24-perusahaan-di-riau-kini-sediakan-loker-lewat-website-disnakertrans", "Prioritas": "Cadangan", "Note": "Tercantum sebagai perusahaan/cabang yang menyediakan informasi lowongan di Riau. Verifikasi nama badan usaha dan PIC cabang."}, {"No": 25, "Nama Organisasi/Unit": "PT Surya Madistrindo", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru / Riau", "Ide Kerja Sama": "Industry sharing distribusi, sales, marketing, supply chain, dan pengembangan karier.", "Kontak Awal": "https://ppid.riau.go.id/berita/20831/resmi%21-24-perusahaan-di-riau-kini-sediakan-loker-lewat-website-disnakertrans", "Prioritas": "Cadangan", "Note": "Tercantum dalam daftar perusahaan Disnakertrans Riau. Cari kontak HR/rekrutmen resmi untuk wilayah Riau."}, {"No": 26, "Nama Organisasi/Unit": "PT Sumber Alfaria Trijaya Tbk (Alfamart)", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru / Riau", "Ide Kerja Sama": "Career talk retail, store operation, logistik, leadership, dan peluang karier entry-level.", "Kontak Awal": "https://ppid.riau.go.id/berita/20831/resmi%21-24-perusahaan-di-riau-kini-sediakan-loker-lewat-website-disnakertrans", "Prioritas": "Cadangan", "Note": "Tercantum dalam daftar perusahaan Disnakertrans Riau. Targetkan HR/Recruitment area atau kantor cabang."}, {"No": 27, "Nama Organisasi/Unit": "PT Nippon Indosari Corpindo Tbk (Sari Roti)", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru / Riau", "Ide Kerja Sama": "Industry sharing manufaktur makanan, quality control, produksi, distribusi, dan supply chain.", "Kontak Awal": "https://ppid.riau.go.id/berita/20831/resmi%21-24-perusahaan-di-riau-kini-sediakan-loker-lewat-website-disnakertrans", "Prioritas": "Cadangan", "Note": "Tercantum dalam daftar perusahaan Disnakertrans Riau. Konfirmasi lokasi unit operasional dan PIC HR di Riau."}, {"No": 28, "Nama Organisasi/Unit": "PT WOM Finance Tbk", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru / Riau", "Ide Kerja Sama": "Career talk industri pembiayaan, customer relation, risk, sales, dan literasi keuangan.", "Kontak Awal": "https://ppid.riau.go.id/berita/20831/resmi%21-24-perusahaan-di-riau-kini-sediakan-loker-lewat-website-disnakertrans", "Prioritas": "Cadangan", "Note": "Tercantum dalam daftar perusahaan Disnakertrans Riau. Minta kontak HR/branch manager untuk wilayah Pekanbaru."}, {"No": 29, "Nama Organisasi/Unit": "PT Jamkrida Riau", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Career talk tentang penjaminan kredit, keuangan daerah, manajemen risiko, dan profesionalisme kerja.", "Kontak Awal": "https://bumd.riau.go.id/struktur", "Prioritas": "Cadangan", "Note": "Termasuk dalam daftar BUMD Provinsi Riau. Hubungi sekretariat perusahaan untuk meminta PIC SDM/kemitraan."}, {"No": 30, "Nama Organisasi/Unit": "PT Permodalan Ekonomi Rakyat (PER)", "Segmen": "Perusahaan", "Wilayah": "Pekanbaru", "Ide Kerja Sama": "Seminar kewirausahaan, pembiayaan UMKM, literasi keuangan, dan peluang karier sektor keuangan daerah.", "Kontak Awal": "https://bumd.riau.go.id/struktur", "Prioritas": "Cadangan", "Note": "Termasuk dalam daftar BUMD Provinsi Riau. Cocok untuk topik entrepreneurship dan UMKM; PIC kerja sama perlu dikonfirmasi."}];
+const $ = id => document.getElementById(id);
+const fmt = v => v === null || v === undefined ? "—" : String(v);
+const primaryNames = ["Universitas Riau (UNRI)","Universitas Muhammadiyah Riau (UMRI)","Universitas Abdurrab"];
+function esc(s){return fmt(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function getCounts(){
+ const main=PARTNERS.filter(p=>p.Prioritas==="Utama").length;
+ const acad=PARTNERS.filter(p=>p.Segmen==="Akademik").length;
+ return {main,back:PARTNERS.length-main,acad,company:PARTNERS.length-acad};
+}
+function renderDashboard(){
+ const c=getCounts();$("kTotal").textContent=PARTNERS.length;$("kPrimary").textContent=c.main;$("kBackup").textContent=c.back;$("kMix").textContent=`${c.acad} / ${c.company}`;
+ $("donutPct").textContent=Math.round(c.main/PARTNERS.length*100)+"%";$("legendMain").textContent=c.main;$("legendBack").textContent=c.back;
+ const pct=c.main/PARTNERS.length*100;$("priorityDonut").style.background=`conic-gradient(#896747 0 ${pct}%,#e6d8c6 ${pct}% 100%)`;
+ $("segmentBars").innerHTML=[["Akademik",c.acad],["Perusahaan",c.company]].map(([n,v])=>`<div class="bar-row"><span>${n}</span><div class="bar-track"><div class="bar-fill" style="width:${v/PARTNERS.length*100}%"></div></div><b>${v}</b></div>`).join("");
+ $("targetList").innerHTML=PARTNERS.filter(p=>p.Prioritas==="Utama").map(p=>`<div class="target"><div><b>${esc(p["Nama Organisasi/Unit"])}</b><small>${esc(p.Wilayah)} · Akademik</small></div><span class="tag primary">UTAMA</span></div>`).join("");
+}
+function openPage(page){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ $("page-"+page).classList.add("active");
+ document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const titles={dashboard:"Dashboard",partners:"Calon Partner",outreach:"Draft Outreach",details:"Detail Riset",about:"Informasi Data"};
+ $("pageTitle").textContent=titles[page]||"Dashboard";$("sidebar").classList.remove("open");
+ if(page==="partners")renderTable();
+}
+document.querySelectorAll(".nav button[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
+$("mobileMenu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+function populateFilters(){
+ const regions=[...new Set(PARTNERS.map(p=>p.Wilayah).filter(Boolean))].sort();
+ $("regionFilter").innerHTML='<option value="">Semua wilayah</option>'+regions.map(x=>`<option>${esc(x)}</option>`).join("");
+ $("detailSelect").innerHTML='<option value="">Pilih calon partner...</option>'+PARTNERS.map((p,i)=>`<option value="${i}">${esc(p["Nama Organisasi/Unit"])}</option>`).join("");
+ $("navCount").textContent=PARTNERS.length;
+}
+function renderTable(){
+ const q=$("tableSearch").value.toLowerCase(),seg=$("segmentFilter").value,pri=$("priorityFilter").value,reg=$("regionFilter").value;
+ const filtered=PARTNERS.filter(p=>[p["Nama Organisasi/Unit"],p.Wilayah,p["Ide Kerja Sama"],p["Kontak Awal"]].join(" ").toLowerCase().includes(q)&&(!seg||p.Segmen===seg)&&(!pri||p.Prioritas===pri)&&(!reg||p.Wilayah===reg));
+ $("partnerRows").innerHTML=filtered.length?filtered.map(p=>`<tr><td>${p.No}</td><td class="name">${esc(p["Nama Organisasi/Unit"])}</td><td>${esc(p.Segmen)}</td><td>${esc(p.Wilayah)}</td><td style="min-width:220px">${esc(p["Ide Kerja Sama"])}</td><td style="min-width:190px">${esc(p["Kontak Awal"])}</td><td><span class="tag ${p.Prioritas==="Utama"?"primary":"backup"}">${esc(p.Prioritas)}</span></td><td><button class="btn light" onclick="showPartner(${p.No-1})">Lihat</button></td></tr>`).join(""):'<tr><td colspan="8" class="empty">Tidak ada data yang cocok.</td></tr>';
+ $("tableCount").textContent=`Menampilkan ${filtered.length} dari ${PARTNERS.length} calon mitra`;
+}
+["tableSearch","segmentFilter","priorityFilter","regionFilter"].forEach(id=>$(id).addEventListener("input",renderTable));
+$("resetFilters").addEventListener("click",()=>{["tableSearch","segmentFilter","priorityFilter","regionFilter"].forEach(id=>$(id).value="");renderTable()});
+function showPartner(index){
+ const p=PARTNERS[index];if(!p)return;
+ $("modalTitle").textContent=p["Nama Organisasi/Unit"];
+ $("modalContent").innerHTML=`<div style="display:flex;gap:8px;margin-bottom:15px"><span class="tag ${p.Prioritas==="Utama"?"primary":"backup"}">${esc(p.Prioritas)}</span><span class="tag backup">${esc(p.Segmen)}</span></div><div class="field"><label>Wilayah</label><div>${esc(p.Wilayah)}</div></div><div class="field"><label>Ide Kerja Sama</label><div>${esc(p["Ide Kerja Sama"])}</div></div><div class="field"><label>Kontak Awal</label><div>${esc(p["Kontak Awal"])}</div></div><div class="field"><label>Catatan Riset</label><div>${esc(p.Note)}</div></div>`;
+ $("modal").classList.add("show");
+}
+function closeModal(){$("modal").classList.remove("show")}
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
+$("detailSelect").addEventListener("change",e=>{
+ const p=PARTNERS[Number(e.target.value)];if(!p){$("detailContent").innerHTML="";return}
+ $("detailContent").innerHTML=`<div class="card detail-card"><h3>${esc(p["Nama Organisasi/Unit"])}</h3><div class="field"><label>Segmen</label><div>${esc(p.Segmen)}</div></div><div class="field"><label>Wilayah</label><div>${esc(p.Wilayah)}</div></div><div class="field"><label>Prioritas</label><div><span class="tag ${p.Prioritas==="Utama"?"primary":"backup"}">${esc(p.Prioritas)}</span></div></div><div class="field"><label>Kontak Awal</label><div>${esc(p["Kontak Awal"])}</div></div></div><div class="card detail-card"><h3>Riset & Peluang Kolaborasi</h3><div class="field"><label>Ide Kerja Sama</label><div>${esc(p["Ide Kerja Sama"])}</div></div><div class="field"><label>Catatan</label><div>${esc(p.Note)}</div></div><p style="margin-top:14px">Status: <b>Perlu verifikasi PIC</b></p></div>`;
+});
+$("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){openPage("partners");$("tableSearch").value=e.target.value;renderTable()}});
+function copyDraft(id){const t=$(id);t.select();try{document.execCommand("copy");toast("Template berhasil disalin")}catch(e){toast("Silakan salin teks secara manual")}}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2100)}
+$("today").textContent=new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
+populateFilters();renderDashboard();renderTable();
+</script>
+</body>
+</html>
